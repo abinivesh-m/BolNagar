@@ -99,15 +99,8 @@
   };
 
   /* ------------------------------------------------------------- networking */
-  // On Vercel, calls go to the Render backend. Locally, relative path works.
-  const API_BASE_URL = (() => {
-    const host = window.location.hostname;
-    if (host.includes("vercel.app")) return "https://bolnagar.onrender.com";
-    return "";
-  })();
-
   async function api(path, body, method) {
-    const res = await fetch(API_BASE_URL + path, {
+    const res = await fetch(path, {
       method: method || (body ? "POST" : "GET"),
       headers: body ? { "Content-Type": "application/json" } : undefined,
       body: body ? JSON.stringify(body) : undefined,
