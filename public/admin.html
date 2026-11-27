@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BolNagar — Ward dashboard</title>
+<link rel="stylesheet" href="/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F5AFF'/%3E%3Cpath d='M8 16h2l2-6 3 12 3-9 2 3h4' stroke='%23F7F2E9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+        <path d="M4 16h3l2.5-8 4 16 3.5-12 2.5 4H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>BolNagar</b><em>Ward dashboard</em></span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/" class="nav-link">File a complaint</a>
+    <a href="/#track" class="nav-link">Track</a>
+    <a href="/admin" class="nav-link is-active">Admin</a>
+  </nav>
+  <div class="admin-head-actions" style="margin-left:auto">
+    <button id="refreshBtn" class="chip-btn" type="button"><span class="chip-dot"></span> Refresh</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="admin-head">
+    <div>
+      <p class="eyebrow"><span class="pulse-dot"></span> Live · updates every 10 seconds</p>
+      <h1>Ward operations</h1>
+      <p>Every voice complaint lands here with an SLA clock, an owner and a status a caller can hear.</p>
+    </div>
+    <div class="admin-head-actions">
+      <button id="seedBtn" class="btn btn-ghost btn-sm" type="button">Load demo data</button>
+      <a class="btn btn-dark btn-sm" href="/">Open voice console</a>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="Key numbers">
+    <div class="card kpi is-blue"><span>Total complaints</span><b id="kpiTotal">—</b><em id="kpiOpen">—</em></div>
+    <div class="card kpi is-coral"><span>Urgent open</span><b id="kpiUrgent">—</b><em>needs an owner today</em></div>
+    <div class="card kpi is-gold"><span>Past SLA</span><b id="kpiOverdue">—</b><em>open beyond due date</em></div>
+    <div class="card kpi"><span>Filed by voice</span><b id="kpiVoice">—</b><em>share of all complaints</em></div>
+    <div class="card kpi"><span>Avg resolution</span><b id="kpiResolve">—</b><em>hours, closed tickets</em></div>
+  </section>
+
+  <section class="admin-grid">
+    <div class="card">
+      <div class="card-head">
+        <span class="pill pill-blue">Complaint queue</span>
+        <span class="step-count" id="queueCount">—</span>
+      </div>
+      <div class="queue-filters" id="filters" role="group" aria-label="Filter by status">
+        <button class="filter is-active" data-status="" type="button">All</button>
+        <button class="filter" data-status="filed" type="button">Filed</button>
+        <button class="filter" data-status="assigned" type="button">Assigned</button>
+        <button class="filter" data-status="in_progress" type="button">In progress</button>
+        <button class="filter" data-status="resolved" type="button">Resolved</button>
+      </div>
+      <div class="queue-filters" id="areaFilterRow" hidden>
+        <button class="filter is-active" id="areaFilterClear" type="button">Area: all ✕</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ref</th><th>Issue</th><th>Area</th><th>Lang</th><th>Due</th><th>SLA</th><th>Priority</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="queueBody">
+            <tr><td colspan="8" class="empty-row">Loading complaints…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="card map-card">
+        <div class="card-head">
+          <span class="pill pill-blue">Ward map</span>
+          <span class="step-count" id="mapCount">—</span>
+        </div>
+        <div class="map-wrap" id="mapWrap"></div>
+        <div class="map-legend">
+          <span><i style="background:#1f5aff"></i>open</span>
+          <span><i style="background:#c0502f"></i>urgent open</span>
+          <span>dot size = reports</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="pill">By category</span></div>
+        <div class="bars" id="catBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="pill pill-coral">Languages</span></div>
+        <div class="bars" id="langBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="pill">SMS outbox</span></div>
+        <ul class="sms-list" id="smsList"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>BolNagar · NexussAI · Scaler × Wispr Build for Bharat 2026</span>
+  <span class="foot-note">SQLite · no external services · zero secret keys</span>
+</footer>
+
+<script src="/admin.js"></script>
+</body>
+</html>
+
