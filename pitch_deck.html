@@ -5,35 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>BolNagar — Pitch Deck</title>
 <style>
-  @page { size: A4 landscape; margin: 0; }
+  @page { size: 210mm 148mm; margin: 0; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; width: 297mm; height: 210mm; }
+  html, body { margin: 0; padding: 0; width: 210mm; height: 148mm; }
   body { font-family: "Segoe UI Variable Display", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; color: #08182e; background: #f7f2e9; }
-  .deck { width: 297mm; height: 210mm; page-break-after: always; }
+  .deck { width: 210mm; height: 148mm; page-break-after: always; }
   .deck:last-child { page-break-after: auto; }
   .deck { position: relative; }
-
-  .shell { position: relative; width: 297mm; height: 210mm; padding: 16mm 20mm 12mm; background:
-    radial-gradient(1100px 620px at 8% -10%, rgba(31,90,255,0.14), transparent 62%),
-    radial-gradient(900px 560px at 96% 4%, rgba(192,80,47,0.12), transparent 60%),
-    #f7f2e9; overflow: hidden; }
-  .shell::after {
-    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    border: 9px solid #0b1e3f; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
-  }
+  .shell { position: relative; width: 210mm; height: 148mm; padding: 14mm 16mm 10mm; background: radial-gradient(1100px 620px at 8% -10%, rgba(31,90,255,0.14), transparent 62%), radial-gradient(900px 560px at 96% 4%, rgba(192,80,47,0.12), transparent 60%), #f7f2e9; overflow: hidden; }
+  .shell::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border: 9px solid #0b1e3f; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
   .content { position: relative; z-index: 1; }
-
   .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1f5aff; margin: 0 0 2mm; display: flex; align-items: center; gap: 5mm; }
   .eyebrow .dot { width: 4px; height: 4px; border-radius: 50%; background: #c0502f; box-shadow: 0 0 0 4px rgba(192,80,47,0.18); }
   h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 3mm; color: #08182e; font-weight: 500; }
   h1 .hl { color: #1f5aff; font-style: italic; }
   p.lede { font-size: 13px; line-height: 1.5; color: #3d4e6b; margin: 0 0 5mm; max-width: 150mm; }
   .meta { font-size: 9.5px; color: #6b7a93; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4mm; }
-
   .stats { display: flex; gap: 8mm; margin: 4mm 0 0; }
   .stat b { display: block; font-size: 26px; font-weight: 700; color: #08182e; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .stat span { font-size: 9.5px; color: #6b7a93; letter-spacing: 0.04em; }
-
   .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-top: 4mm; }
   .card { border: 1px solid #e4dccb; border-radius: 16px; background: #fffdf8; padding: 4mm 4mm 3mm; box-shadow: 0 22px 44px -32px rgba(10,27,51,0.12); }
   .card .tag { font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c0502f; margin-bottom: 2mm; }
@@ -43,7 +33,6 @@
   .card.is-blue h3 { color: #0f3fd1; }
   .card.is-gold .tag { color: #a5741a; }
   .card.is-gold h3 { color: #a5741a; }
-
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; }
   .col h2 { font-size: 16px; margin: 0 0 3mm; color: #08182e; font-weight: 650; border-left: 3px solid #c0502f; padding-left: 3mm; }
   .col h2.is-blue { border-color: #1f5aff; color: #0f3fd1; }
@@ -52,7 +41,6 @@
   ul.tight li::before { content: "•"; position: absolute; left: 0; color: #c0502f; font-size: 11px; font-weight: 700; }
   ul.tight.is-blue li::before { color: #1f5aff; }
   .quote { font-style: italic; font-size: 12.5px; color: #08182e; border-left: 3px solid #1f5aff; padding-left: 4mm; margin: 0; }
-
   .flow { display: flex; gap: 4mm; margin-top: 4mm; margin-bottom: 7mm; }
   .step { flex: 1; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; padding: 3mm 3mm 2.5mm; text-align: center; }
   .step .num { display: inline-flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: 50%; background: #1f5aff; color: #fff; font-weight: 700; font-size: 11px; margin: 0 auto 2mm; }
@@ -60,13 +48,10 @@
   .step.is-gold .num { background: #a5741a; }
   .step b { display: block; font-size: 11px; color: #08182e; margin-bottom: 1mm; }
   .step span { font-size: 9px; color: #6b7a93; line-height: 1.4; }
-
   .foot { position: absolute; bottom: 8mm; left: 16mm; right: 16mm; font-size: 8px; color: #6b7a93; border-top: 1px solid #efe8db; padding-top: 2mm; letter-spacing: 0.04em; display: flex; justify-content: space-between; }
-
   .badge { display: inline-flex; align-items: center; gap: 2mm; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 1.5mm 3mm; border-radius: 999px; }
   .badge-zero { background: rgba(31,90,255,0.12); color: #0f3fd1; border: 1px solid rgba(31,90,255,0.3); }
   .badge-terr { background: rgba(192,80,47,0.12); color: #a63e22; border: 1px solid rgba(192,80,47,0.3); }
-
   .para { font-size: 11.5px; line-height: 1.6; color: #3d4e6b; margin: 0 0 3mm; }
   .para.is-lead { font-size: 13px; color: #08182e; font-weight: 600; }
   .hl-text { color: #1f5aff; font-weight: 650; }
@@ -79,7 +64,7 @@
 </head>
 <body>
 
-<!-- ============================ SLIDE 1: TITLE ============================ -->
+<!-- SLIDE 1: TITLE -->
 <div class="deck">
   <div class="shell">
     <div class="content">
@@ -96,7 +81,7 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 2: THE PROBLEM ============================ -->
+<!-- SLIDE 2: THE PROBLEM -->
 <div class="deck">
   <div class="shell">
     <div class="content">
@@ -126,12 +111,12 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 3: THE SOLUTION ============================ -->
+<!-- SLIDE 3: THE SOLUTION -->
 <div class="deck">
   <div class="shell">
     <div class="content">
       <p class="eyebrow"><span class="dot"></span>The solution</p>
-      <h1>One flow, end to end,<span class="hl">by voice.</span></h1>
+      <h1>One flow, end to end, <span class="hl">by voice.</span></h1>
       <div class="flow">
         <div class="step">
           <span class="num">1</span><b>Speak</b><span>Say the problem in Tamil, Hindi, Marathi or English — including mixed speech like "bijli nahi hai, current gone."</span>
@@ -152,12 +137,12 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 4: WHO + HOW MANY ============================ -->
+<!-- SLIDE 4: WHO + HOW MANY -->
 <div class="deck">
   <div class="shell">
     <div class="content">
       <p class="eyebrow"><span class="dot"></span>Who it's for — and how many</p>
-      <h1>First-generation digital users<span class="hl">in every Indian ward.</span></h1>
+      <h1>First-generation digital users <span class="hl">in every Indian ward.</span></h1>
       <div class="grid3">
         <div class="card">
           <div class="tag">Primary user</div>
@@ -186,12 +171,12 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 5: DEPENDENCIES + FALLBACK ============================ -->
+<!-- SLIDE 5: DEPENDENCIES + FALLBACK -->
 <div class="deck">
   <div class="shell">
     <div class="content">
       <p class="eyebrow"><span class="dot"></span>Dependencies &amp; fallback</p>
-      <h1>Built to start<span class="hl">with zero secret keys.</span></h1>
+      <h1>Built to start <span class="hl">with zero secret keys.</span></h1>
       <div class="grid3">
         <div class="card is-blue">
           <div class="tag">Speech in / out</div>
@@ -224,12 +209,12 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 6: LAUNCH PLAN ============================ -->
+<!-- SLIDE 6: LAUNCH PLAN -->
 <div class="deck">
   <div class="shell">
     <div class="content">
       <p class="eyebrow"><span class="dot"></span>Launch plan</p>
-      <h1>One ward pilot,<span class="hl">then scale by SLA.</span></h1>
+      <h1>One ward pilot, <span class="hl">then scale by SLA.</span></h1>
       <div class="flow">
         <div class="step">
           <span class="num">1</span><b>Month 0–1</b><b>Ward selection</b><span>Single ward pilot with the municipal office; staff trained on the dashboard.</span>
@@ -256,12 +241,12 @@
   </div>
 </div>
 
-<!-- ============================ SLIDE 7: WHY IT WINS ============================ -->
+<!-- SLIDE 7: WHY IT WINS -->
 <div class="deck">
   <div class="shell">
     <div class="content">
       <p class="eyebrow"><span class="dot"></span>Why BolNagar wins</p>
-      <h1>Civic voice,<span class="hl">product-grade.</span></h1>
+      <h1>Civic voice, <span class="hl">product-grade.</span></h1>
       <div class="grid3">
         <div class="card">
           <div class="tag">Differentiator</div>
