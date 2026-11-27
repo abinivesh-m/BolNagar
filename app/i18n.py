@@ -6,10 +6,10 @@ English, Tamil, Hindi and Marathi.
 """
 
 LANGS = {
-    "en": {"label": "English", "native": "English", "tts": "en-IN", "asr": "en-IN"},
-    "ta": {"label": "Tamil", "native": "தமிழ்", "tts": "ta-IN", "asr": "ta-IN"},
-    "hi": {"label": "Hindi", "native": "हिन्दी", "tts": "hi-IN", "asr": "hi-IN"},
-    "mr": {"label": "Marathi", "native": "मराठी", "tts": "mr-IN", "asr": "mr-IN"},
+    "en": {"label": "English", "native": "English", "tts": ["en-IN", "en-US", "en"], "asr": "en-IN"},
+    "ta": {"label": "Tamil", "native": "தமிழ்", "tts": ["ta-IN", "ta", "ta-LK"], "asr": "ta-IN"},
+    "hi": {"label": "Hindi", "native": "हिन्दी", "tts": ["hi-IN", "hi"], "asr": "hi-IN"},
+    "mr": {"label": "Marathi", "native": "मराठी", "tts": ["mr-IN", "mr"], "asr": "mr-IN"},
 }
 
 CATEGORIES = ["water", "electricity", "streetlight", "road", "garbage", "drainage"]

@@ -88,7 +88,14 @@
     trackReply: $("#trackReply"),
   };
 
-  const L = () => (state.meta ? state.meta.languages[state.lang] : { tts: "en-IN", asr: "en-IN" });
+  const L = () => (state.meta ? state.meta.languages[state.lang] : { tts: ["en-IN"], asr: "en-IN" });
+  const ttsCode = () => {
+    const codes = Array.isArray(L().tts) ? L().tts : [L().tts];
+    for (const code of codes) {
+      if (voicesFor(code).length) return code;
+    }
+    return codes[0];
+  };
   const P = (key) => {
     const phrases = (state.meta && state.meta.phrases) || {};
     return (phrases[state.lang] && phrases[state.lang][key]) || (phrases.en && phrases.en[key]) || "";
@@ -164,7 +171,7 @@
 
   function fillVoiceSelect() {
     if (!el.voiceSelect) return;
-    const langTag = L().tts;
+    const langTag = ttsCode();
     const pool = voicesFor(langTag);
     const active = pickVoice(langTag);
     el.voiceSelect.innerHTML = "";
@@ -233,11 +240,12 @@
       const chunk = chunks[index++];
       if (el.orb && index === 1) el.orb.classList.add("is-speaking");
       const utter = new SpeechSynthesisUtterance(chunk);
-      utter.lang = L().tts;
+      const code = ttsCode();
+      utter.lang = code;
       utter.rate = speechRate();
       utter.pitch = 1;
       utter.volume = 1;
-      const voice = pickVoice(utter.lang);
+      const voice = pickVoice(code);
       if (voice) utter.voice = voice;
       let moved = false;
       let guard = 0;
