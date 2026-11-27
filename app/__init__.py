@@ -1,0 +1,1 @@
+"""BolNagar application package."""

@@ -1,0 +1,16 @@
+services:
+  bolnagar:
+    build: .
+    image: bolnagar:local
+    container_name: bolnagar
+    ports:
+      - "8000:8000"
+    environment:
+      # No secret keys. Speech recognition and synthesis happen in the browser.
+      BOLNAGAR_DB: /app/data/bolnagar.db
+    volumes:
+      - bolnagar-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  bolnagar-data:

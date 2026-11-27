@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BolNagar — Pitch Deck</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 210mm; height: 148mm; }
+  body { font-family: "Segoe UI Variable Display", "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif; color: #08182e; background: #f7f2e9; }
+  .deck { width: 210mm; height: 148mm; page-break-after: always; }
+  .deck:last-child { page-break-after: auto; }
+  .deck { position: relative; }
+
+  /* common slide shell */
+  .shell { position: relative; width: 210mm; height: 148mm; padding: 14mm 16mm 10mm; background:
+    radial-gradient(1100px 620px at 8% -10%, rgba(31,90,255,0.14), transparent 62%),
+    radial-gradient(900px 560px at 96% 4%, rgba(192,80,47,0.12), transparent 60%),
+    #f7f2e9; overflow: hidden; }
+  .shell::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    border: 9px solid #0b1e3f; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .content { position: relative; z-index: 1; }
+
+  .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #1f5aff; margin: 0 0 2mm; display: flex; align-items: center; gap: 5mm; }
+  .eyebrow .dot { width: 4px; height: 4px; border-radius: 50%; background: #c0502f; box-shadow: 0 0 0 4px rgba(192,80,47,0.18); }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 3mm; color: #08182e; font-weight: 500; }
+  h1 .hl { color: #1f5aff; font-style: italic; }
+  p.lede { font-size: 13px; line-height: 1.5; color: #3d4e6b; margin: 0 0 5mm; max-width: 150mm; }
+  .meta { font-size: 9.5px; color: #6b7a93; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4mm; }
+
+  /* numbered stat */
+  .stats { display: flex; gap: 8mm; margin: 4mm 0 0; }
+  .stat { }
+  .stat b { display: block; font-size: 26px; font-weight: 700; color: #08182e; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 9.5px; color: #6b7a93; letter-spacing: 0.04em; }
+
+  /* cards grid */
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+  .card { border: 1px solid #e4dccb; border-radius: 16px; background: #fffdf8; padding: 4mm 4mm 3mm; box-shadow: 0 22px 44px -32px rgba(10,27,51,0.12); }
+  .card .tag { font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #c0502f; margin-bottom: 2mm; }
+  .card h3 { font-size: 14px; margin: 0 0 2mm; color: #08182e; font-weight: 650; }
+  .card p { font-size: 10.5px; line-height: 1.5; color: #3d4e6b; margin: 0; }
+  .card.is-blue .tag { color: #1f5aff; }
+  .card.is-blue h3 { color: #0f3fd1; }
+  .card.is-gold .tag { color: #a5741a; }
+  .card.is-gold h3 { color: #a5741a; }
+
+  /* two col */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; }
+  .col h2 { font-size: 16px; margin: 0 0 3mm; color: #08182e; font-weight: 650; border-left: 3px solid #c0502f; padding-left: 3mm; }
+  .col h2.is-blue { border-color: #1f5aff; color: #0f3fd1; }
+  ul.tight { margin: 0; padding: 0; list-style: none; }
+  ul.tight li { font-size: 11px; line-height: 1.55; color: #3d4e6b; margin-bottom: 2.5mm; padding-left: 5mm; position: relative; }
+  ul.tight li::before { content: "•"; position: absolute; left: 0; color: #c0502f; font-size: 11px; font-weight: 700; }
+  ul.tight.is-blue li::before { color: #1f5aff; }
+  .quote { font-style: italic; font-size: 12.5px; color: #08182e; border-left: 3px solid #1f5aff; padding-left: 4mm; margin: 0; }
+
+  /* flow */
+  .flow { display: flex; gap: 4mm; margin-top: 4mm; margin-bottom: 7mm; }
+  .step { flex: 1; border: 1px solid #e4dccb; border-radius: 14px; background: #fffdf8; padding: 3mm 3mm 2.5mm; text-align: center; }
+  .step .num { display: inline-flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: 50%; background: #1f5aff; color: #fff; font-weight: 700; font-size: 11px; margin: 0 auto 2mm; }
+  .step.is-coral .num { background: #c0502f; }
+  .step.is-gold .num { background: #a5741a; }
+  .step b { display: block; font-size: 11px; color: #08182e; margin-bottom: 1mm; }
+  .step span { font-size: 9px; color: #6b7a93; line-height: 1.4; }
+
+  .foot { position: absolute; bottom: 8mm; left: 16mm; right: 16mm; font-size: 8px; color: #6b7a93; border-top: 1px solid #efe8db; padding-top: 2mm; letter-spacing: 0.04em; display: flex; justify-content: space-between; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 2mm; font-size: 9px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 1.5mm 3mm; border-radius: 999px;
+  }
+  .badge-zero { background: rgba(31,90,255,0.12); color: #0f3fd1; border: 1px solid rgba(31,90,255,0.3); }
+  .badge-terr { background: rgba(192,80,47,0.12); color: #a63e22; border: 1px solid rgba(192,80,47,0.3); }
+
+  /* text blocks */
+  .para { font-size: 11.5px; line-height: 1.6; color: #3d4e6b; margin: 0 0 3mm; }
+  .para.is-lead { font-size: 13px; color: #08182e; font-weight: 600; }
+  .hl-text { color: #1f5aff; font-weight: 650; }
+  .hl-terr { color: #c0502f; font-weight: 650; }
+  table.simple { width: 100%; border-collapse: collapse; font-size: 10px; margin-top: 2mm; }
+  table.simple th { text-align: left; font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7a93; padding: 1.5mm 2mm; border-bottom: 1px solid #e4dccb; }
+  table.simple td { padding: 1.5mm 2mm; color: #3d4e6b; border-bottom: 1px solid #efe8db; vertical-align: top; }
+  table.simple tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ SLIDE 1: TITLE ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Scaler × Wispr · Build for Bharat 2026 · Track 01: Civic services</p>
+      <h1>BolNagar — Say it once.<span class="hl">We file it.</span></h1>
+      <p class="lede">A 40-second voice call in the caller's own language becomes a tracked municipal complaint with a reference number, an SLA deadline and a spoken status update. No forms, no English, no ward-office queue.</p>
+      <div class="stats">
+        <div class="stat"><b>4</b><span>languages live</span></div>
+        <div class="stat"><b>40s</b><span>call to ticket</span></div>
+        <div class="stat"><b>0</b><span>secret keys to start</span></div>
+      </div>
+      <div class="meta">Team NexussAI · Solo founder: Abinivesh M · Public infrastructure &amp; civic services · MIT licensed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 2: THE PROBLEM ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>The problem</p>
+      <h1>The complaint desk assumes<span class="hl">literacy, English and a form.</span></h1>
+      <div class="two">
+        <div class="col">
+          <p class="para">India has 4,000+ urban local bodies, and most still run complaint desks built on written English forms. The people most harmed by a broken streetlight, a leaking drain or a blocked drain are the least likely to file a ticket about it.</p>
+          <p class="para">A written form excludes first-generation digital users, elders, daily-wage workers and anyone whose working language is Tamil, Hindi, Marathi or Bengali. A complaint made over a phone to a councillor's mobile never gets a reference number, an SLA or an audit trail — so it cannot be escalated, measured or fixed.</p>
+        </div>
+        <div class="col">
+          <div class="card is-blue">
+            <div class="tag">Scale of the silent backlog</div>
+            <h3>600,000–1,000,000 people</h3>
+            <p>30–40% of households in a 2–3 million-person city sit outside formal digital complaint channels.</p>
+          </div>
+          <div class="card is-gold" style="margin-top:4mm">
+            <div class="tag">Civic services track</div>
+            <h3>4,000+ urban local bodies</h3>
+            <p>Every ward needs a voice-first front door that works on a basic phone.</p>
+          </div>
+        </div>
+      </div>
+      <p class="para is-lead" style="margin-top:5mm">The result: ward offices only hear from people who can write. Everyone else suffers in silence.</p>
+      <div class="foot"><span>BolNagar · Problem</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 3: THE SOLUTION ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>The solution</p>
+      <h1>One flow, end to end,<span class="hl">by voice.</span></h1>
+      <div class="flow">
+        <div class="step">
+          <span class="num">1</span><b>Speak</b><span>Say the problem in Tamil, Hindi, Marathi or English — including mixed speech like “bijli nahi hai, current gone.”</span>
+        </div>
+        <div class="step is-coral">
+          <span class="num">2</span><b>Understand</b><span>Rule-based extraction pulls category, area, duration and urgency with a confidence score — no model, no key.</span>
+        </div>
+        <div class="step">
+          <span class="num">3</span><b>Verify</b><span>BolNagar reads the fields back and asks for a spoken yes. Missing one field? It asks for that field only.</span>
+        </div>
+        <div class="step is-coral">
+          <span class="num">4</span><b>File &amp; track</b><span>Ticket with spoken-friendly reference (BN-4K7P2Q), SLA deadline, SMS receipt — and spoken status on callback.</span>
+        </div>
+      </div>
+      <p class="para"><span class="hl-terr">Voice is the way in, not a feature.</span> Hands-free mic toggle, spoken confirmations, spoken language switching (“hindi”, “தமிழ்”), spoken navigation (“admin”, “file a complaint”). Works on a basic Android phone through the browser's Web Speech API.</p>
+      <div class="foot"><span>BolNagar · Solution</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 4: WHO + HOW MANY ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Who it's for — and how many</p>
+      <h1>First-generation digital users<span class="hl">in every Indian ward.</span></h1>
+      <div class="grid3">
+        <div class="card">
+          <div class="tag">Primary user</div>
+          <h3>Elders &amp; first-time digital users</h3>
+          <p>People who speak Tamil, Hindi or Marathi but cannot fill an English web form. Voice is their natural interface.</p>
+        </div>
+        <div class="card is-blue">
+          <div class="tag">Daily users</div>
+          <h3>Residents reporting civic issues</h3>
+          <p>Broken streetlights, leaking drains, garbage, water supply, road and drainage complaints filed in under a minute.</p>
+        </div>
+        <div class="card is-gold">
+          <div class="tag">Ward staff</div>
+          <h3>Municipal operators</h3>
+          <p>Dashboard with SLA clock, urgent filter, hotspot map and one-click status changes so tickets get acted on.</p>
+        </div>
+      </div>
+      <table class="simple">
+        <tr><th>Segment</th><th>Who</th><th>How many</th><th>Why voice</th></tr>
+        <tr><td>Residents</td><td>Households outside digital complaint channels</td><td class="hl-text">600k–1M per 2–3M city</td><td>No literacy or English needed</td></tr>
+        <tr><td>Wards</td><td>Urban local bodies</td><td class="hl-text">4,000+ across India</td><td>One reference, one SLA, one audit trail</td></tr>
+        <tr><td>Pilot</td><td>One ward, 6 months</td><td class="hl-text">1 complaint per 20 households</td><td>Measured, human-in-the-loop</td></tr>
+      </table>
+      <div class="foot"><span>BolNagar · Users &amp; scale</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 5: DEPENDENCIES + FALLBACK ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Dependencies &amp; fallback</p>
+      <h1>Built to start<span class="hl">with zero secret keys.</span></h1>
+      <div class="grid3">
+        <div class="card is-blue">
+          <div class="tag">Speech in / out</div>
+          <h3>Web Speech API</h3>
+          <p>Recognition and synthesis run in the browser. No API key, no per-minute cost, works offline-capable on Android.</p>
+        </div>
+        <div class="card">
+          <div class="tag">Understanding</div>
+          <h3>Deterministic rules</h3>
+          <p>Multilingual keyword sets (native script + transliteration) parse category, area, duration, urgency. Explainable, testable, no hallucinations.</p>
+        </div>
+        <div class="card is-gold">
+          <div class="tag">Storage</div>
+          <h3>SQLite</h3>
+          <p>One file, no database server, survives a restart. Zero infrastructure to provision.</p>
+        </div>
+      </div>
+      <p class="eyebrow" style="margin-top:6mm">Graceful fallback — it degrades instead of failing</p>
+      <table class="simple">
+        <tr><th>Situation</th><th>Behaviour</th></tr>
+        <tr><td>Mic blocked or unsupported browser</td><td class="hl-text">“Type instead” — same pipeline, same ticket</td></tr>
+        <tr><td>Server unreachable</td><td class="hl-text">Complaint queued in localStorage, flushed when online returns</td></tr>
+        <tr><td>Low-confidence transcription</td><td class="hl-text">Single targeted re-ask for the missing field only</td></tr>
+        <tr><td>No external SMS gateway</td><td class="hl-text">Receipt stored in the SMS outbox, shown on screen and spoken</td></tr>
+      </table>
+      <div class="badge badge-zero"><span class="dot" style="width:6px;height:6px;background:#1f5aff;border-radius:50%;display:inline-block;"></span>keys_required: false</div>
+      <div class="foot"><span>BolNagar · Dependencies &amp; fallback</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 6: LAUNCH PLAN ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Launch plan</p>
+      <h1>One ward pilot,<span class="hl">then scale by SLA.</span></h1>
+      <div class="flow">
+        <div class="step">
+          <span class="num">1</span><b>Month 0–1</span><b>Ward selection</b><span>Single ward pilot with the municipal office; staff trained on the dashboard.</span>
+        </div>
+        <div class="step is-coral">
+          <span class="num">2</span><b>Month 1–3</span><b>Go live</b><span>Voice console public; complaints filed by voice; every ticket gets a reference and SLA.</span>
+        </div>
+        <div class="step">
+          <span class="num">3</span><b>Month 3–6</span><b>Measure</b><span>Human-in-the-loop review for low-confidence tickets; publish SLA compliance per category.</span>
+        </div>
+        <div class="step is-coral">
+          <span class="num">4</span><b>Month 6+</span><b>Scale</b><span>Add wards once resolution is under 7 days and repeat-call rate is under 15%.</span>
+        </div>
+      </div>
+      <p class="eyebrow" style="margin-top:5mm">Targets</p>
+      <ul class="tight">
+        <li>1 complaint per 20 households in pilot wards within 6 months.</li>
+        <li>Resolution under 7 days; repeat-call rate under 15%.</li>
+        <li>40% of complainants filing digitally for the first time.</li>
+      </ul>
+      <div class="quote">“Publish SLA compliance per category, not ticket counts — measure what the ward can act on.”</div>
+      <div class="foot"><span>BolNagar · Launch plan</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 7: WHY IT WINS ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Why BolNagar wins</p>
+      <h1>Civic voice,<span class="hl">product-grade.</span></h1>
+      <div class="grid3">
+        <div class="card">
+          <div class="tag">Differentiator</div>
+          <h3>Duplicate clustering</h3>
+          <p>Same issue in the same area groups into one hotspot — the ward sees scale, not isolated tickets.</p>
+        </div>
+        <div class="card is-blue">
+          <div class="tag">Killer feature</div>
+          <h3>Spoken reference lookup</h3>
+          <p>Spell “B N four K seven P two” by voice or phone to hear status — no form, no login.</p>
+        </div>
+        <div class="card is-gold">
+          <div class="tag">Trust</div>
+          <h3>Zero keys, on-device speech</h3>
+          <p>Nothing to configure, nothing to pay per minute, no key to leak. Works on a basic phone.</p>
+        </div>
+      </div>
+      <p class="para"><span class="hl-terr">Main risk:</span> municipal capacity to act and regional-dialect ASR accuracy. <span class="hl-terr">Mitigation:</span> single-ward pilot, SLAs, human-in-the-loop review queue, and keyword sets that cover transliteration and native script.</p>
+      <div class="foot"><span>BolNagar · Why it wins</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SLIDE 8: TEAM + ASK ============================ -->
+<div class="deck">
+  <div class="shell">
+    <div class="content">
+      <p class="eyebrow"><span class="dot"></span>Team &amp; ask</p>
+      <h1>NexussAI — built<span class="hl">to win Build for Bharat.</span></h1>
+      <div class="two">
+        <div class="col">
+          <p class="para"><strong>Team:</strong> NexussAI — solo founder Abinivesh M. Built on the locked Round 1 idea BolNagar.</p>
+          <p class="para"><strong>Stack:</strong> FastAPI + SQLite backend; browser Web Speech API for ASR/TTS; rule-based multilingual extraction in English, Tamil, Hindi, Marathi; plain HTML/CSS/JS UI. No build step, no CDN, no external services.</p>
+          <p class="para"><strong>Verified:</strong> 26 passing tests; headless Playwright QA with zero console errors across desktop and mobile; full voice-to-ticket-to-track flow.</p>
+        </div>
+        <div class="col">
+          <div class="card is-blue">
+            <div class="tag">Deliverables</div>
+            <h3>Round 2 package</h3>
+            <p>Public GitHub repo · docker-compose.yml (one command) · main screen works without keys · 300+ lines of own code · ≤3 min YouTube demo · text-first pitch deck PDF.</p>
+          </div>
+          <div class="card" style="margin-top:4mm">
+            <div class="tag">Timeline</div>
+            <h3>Submit by 30 Nov 2026, 11:59 pm</h3>
+            <p>One submission only. Shortlist 2 Dec · Finale on campus 13 Dec.</p>
+          </div>
+        </div>
+      </div>
+      <p class="para is-lead" style="margin-top:6mm">One flow, done properly. A civic complaint filed by voice — tracked, timed and traceable.</p>
+      <div class="foot"><span>BolNagar · Team &amp; ask</span><span>Scaler × Wispr Build for Bharat 2026</span></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

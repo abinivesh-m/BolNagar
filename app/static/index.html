@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BolNagar — say it once, we file it</title>
+<meta name="description" content="Voice-first civic complaints. Speak in Tamil, Hindi, Marathi or English and get a tracked municipal ticket in under a minute." />
+<link rel="stylesheet" href="/static/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F5AFF'/%3E%3Cpath d='M8 16h2l2-6 3 12 3-9 2 3h4' stroke='%23F7F2E9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="page-frame" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+        <path d="M4 16h3l2.5-8 4 16 3.5-12 2.5 4H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="brand-text"><b>BolNagar</b><em>by NexussAI</em></span>
+  </a>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="#file" class="nav-link is-active">File a complaint</a>
+    <a href="#track" class="nav-link">Track</a>
+    <a href="/admin" class="nav-link">Admin</a>
+  </nav>
+
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot"></span> Scaler × Wispr · Build for Bharat · Civic services</p>
+      <h1>Say it once.<span class="hl">We file it.</span></h1>
+      <p class="lede">A 40-second call in your own language becomes a tracked municipal ticket. No forms, no English, no ward-office queue.</p>
+      <ul class="hero-facts">
+        <li><b>4</b><span>languages live</span></li>
+        <li><b>40s</b><span>call to ticket</span></li>
+        <li><b>0</b><span>keys to start</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" id="heroVisual" aria-hidden="true">
+      <div class="paper-stack" id="paperStack">
+        <article class="paper paper-3">
+          <span class="paper-tag">SLA clock</span>
+          <p class="paper-big">24h</p>
+          <p class="paper-small">water · urgent · ward 12</p>
+        </article>
+        <article class="paper paper-2">
+          <span class="paper-tag">Spoken once</span>
+          <p class="paper-quote">“Gandhi Street-la three days-a water illa.”</p>
+          <p class="paper-small">Tamil + English · one sentence</p>
+        </article>
+        <article class="paper paper-1">
+          <div class="paper-head">
+            <span class="paper-chip">Voice ticket</span>
+            <span class="paper-status">Filed</span>
+          </div>
+          <p class="paper-ref">BN-4K7P2Q</p>
+          <dl class="paper-facts">
+            <div><dt>Issue</dt><dd>Water supply</dd></div>
+            <div><dt>Area</dt><dd>Gandhi Street</dd></div>
+            <div><dt>Due</dt><dd>28 Nov</dd></div>
+            <div><dt>Nearby</dt><dd>4 reports</dd></div>
+          </dl>
+          <div class="paper-foot"><span class="paper-dot"></span> SMS sent · trackable by voice</div>
+        </article>
+        <span class="float-chip float-a">தமிழ்</span>
+        <span class="float-chip float-b">हिन्दी</span>
+        <span class="float-chip float-c">SMS ✓</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="app" id="file">
+    <!-- ---------------------------------------------------------- console -->
+    <div class="card console" data-tilt="4">
+      <div class="console-head">
+        <span class="pill pill-blue">Voice console</span>
+        <button id="handsFreeBtn" class="chip-btn" aria-pressed="false">
+          <span class="chip-dot"></span> Hands-free: off
+        </button>
+      </div>
+
+      <div class="orb-stage">
+        <button id="orb" class="orb" aria-label="Start speaking">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="ring r3"></span>
+          <span class="orb-core">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <rect x="9" y="2.5" width="6" height="11.5" rx="3"/>
+              <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/>
+            </svg>
+          </span>
+        </button>
+        <div class="orb-caption">
+          <strong id="orbTitle">Tap to speak</strong>
+          <span id="orbHint">Tamil · Hindi · Marathi · English — press Space</span>
+        </div>
+      </div>
+
+      <div class="wave" id="wave" aria-hidden="true"></div>
+
+      <div class="transcript" aria-live="polite">
+        <div class="transcript-head">
+          <span>Live transcript</span>
+          <span class="kbd-hint">Space to talk</span>
+        </div>
+        <p id="transcriptText" class="is-empty">Your words appear here as you speak…</p>
+      </div>
+
+      <div class="extract" id="extract" hidden></div>
+
+      <div class="console-actions">
+        <button id="primaryBtn" class="btn btn-primary" disabled>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+          Confirm &amp; file
+        </button>
+        <button id="secondaryBtn" class="btn btn-ghost">Speak again</button>
+        <button id="typeBtn" class="link-btn">Type instead</button>
+      </div>
+
+      <div class="type-panel" id="typePanel" hidden>
+        <textarea id="typeInput" rows="2" placeholder="No water in Gandhi Street for three days…"></textarea>
+        <button id="typeSubmit" class="btn btn-dark">Send as text</button>
+      </div>
+
+      <div class="samples" id="samples" aria-label="Sample complaints"></div>
+    </div>
+
+    <!-- ------------------------------------------------------------- rail -->
+    <aside class="rail">
+      <div class="card steps-card" data-tilt="3">
+        <div class="card-head">
+          <span class="pill">The flow</span>
+          <span class="step-count" id="stepCount">1 / 4</span>
+        </div>
+        <ol class="steps" id="steps">
+          <li class="is-active"><span>1</span><div><b>Speak</b><em>Say the problem in your language</em></div></li>
+          <li><span>2</span><div><b>Verify</b><em>Hear the details read back</em></div></li>
+          <li><span>3</span><div><b>Filed</b><em>Reference number + SMS</em></div></li>
+          <li><span>4</span><div><b>Track</b><em>Call back for status, by voice</em></div></li>
+        </ol>
+      </div>
+
+      <div class="card ticket-card" id="ticketCard" hidden>
+        <div class="ticket-top">
+          <span class="pill pill-coral">Your ticket</span>
+          <span class="status-chip" id="ticketStatus">Filed</span>
+        </div>
+        <p class="ref" id="ticketRef">BN-000000</p>
+        <p class="ref-hint" id="ticketSla">Say this number any time to hear the status.</p>
+        <dl class="ticket-grid">
+          <div><dt>Issue</dt><dd id="ticketCategory">—</dd></div>
+          <div><dt>Area</dt><dd id="ticketArea">—</dd></div>
+          <div><dt>Due by</dt><dd id="ticketDue">—</dd></div>
+          <div><dt>Priority</dt><dd id="ticketSeverity">—</dd></div>
+        </dl>
+        <div class="cluster-banner" id="ticketCluster" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 14.6c2.6.3 4.5 2.4 4.5 5"/>
+          </svg>
+          <span id="ticketClusterText"></span>
+        </div>
+        <div class="sms">
+          <span class="sms-label">SMS sent</span>
+          <p id="ticketSms"></p>
+        </div>
+        <div class="receipt-actions">
+          <button id="ticketSpeak" class="btn btn-ghost btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            Hear it again
+          </button>
+          <button id="copyReceipt" class="btn btn-ghost btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
+            Copy receipt
+          </button>
+          <a id="shareTicket" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.4-.7L3 21l1.8-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+            Send on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="card track-card" id="track">
+        <div class="card-head">
+          <span class="pill pill-coral">Track</span>
+          <button id="trackVoice" class="chip-btn" aria-pressed="false">
+            <span class="chip-dot"></span> Speak it
+          </button>
+        </div>
+        <h3>Hear your status</h3>
+        <p class="muted">Say or type your reference number.</p>
+        <div class="track-row">
+          <input id="trackInput" inputmode="text" autocomplete="off" placeholder="BN-4K7P2Q" aria-label="Reference number" />
+          <button id="trackBtn" class="btn btn-dark btn-sm">Check</button>
+        </div>
+        <p class="track-reply" id="trackReply" aria-live="polite"></p>
+      </div>
+
+      <div class="card voice-card">
+        <div class="card-head"><span class="pill pill-blue">Voice everywhere</span></div>
+        <ul class="cmd-list">
+          <li><code>file a complaint</code><span>start a ticket</span></li>
+          <li><code>check status</code><span>hear an update</span></li>
+          <li><code>hindi</code> · <code>தமிழ்</code><span>switch language</span></li>
+          <li><code>admin</code><span>open the dashboard</span></li>
+        </ul>
+        <div class="voice-pick">
+          <label for="voiceSelect">Spoken voice</label>
+          <div class="voice-row">
+            <select id="voiceSelect" aria-label="Spoken voice"></select>
+            <button id="voiceTest" class="chip-btn" type="button">
+              <span class="chip-dot"></span> Test
+            </button>
+          </div>
+          <p class="voice-hint" id="voiceHint">Clearest voice for this language is picked automatically.</p>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="how" aria-label="How it works">
+    <article class="how-card" data-tilt="2">
+      <span class="how-num">01</span>
+      <h3>Speak, don't type</h3>
+      <p>Recognition and speech synthesis run in the browser. No API key, no per-minute cost, works on a basic Android phone.</p>
+    </article>
+    <article class="how-card" data-tilt="2">
+      <span class="how-num">02</span>
+      <h3>Understands mixed speech</h3>
+      <p>"Bijli nahi hai, current gone" resolves to electricity. Category, area, duration and urgency are extracted from what you actually said.</p>
+    </article>
+    <article class="how-card" data-tilt="2">
+      <span class="how-num">03</span>
+      <h3>Traceable, not a promise</h3>
+      <p>Every ticket gets a reference, an SLA deadline and an audit trail. Call back and the same voice reads the status.</p>
+    </article>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>BolNagar · NexussAI · Scaler × Wispr Build for Bharat 2026</span>
+  <span class="foot-note">Runs with zero secret keys. Speech stays on the device.</span>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
