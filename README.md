@@ -90,6 +90,13 @@ docker compose up --build
 
 Open <http://localhost:8000>. The dashboard is at `/admin`.
 
+### Voice note
+Speech synthesis uses the browser's built-in voices. Tamil and Marathi voices are not
+pre-installed on every device — if your system lacks them, the app automatically
+falls back to the clearest available voice (usually English) and shows a clear
+notice in the voice picker. The app works fully regardless. To get native
+pronunciation, install the language pack in Windows/Android settings.
+
 Without Docker:
 
 ```bash

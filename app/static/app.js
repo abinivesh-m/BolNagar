@@ -166,7 +166,10 @@
       if (hit) return hit;
     }
     const pool = voicesFor(langTag);
-    return pool.length ? pool[0] : null;
+    if (pool.length) return pool[0];
+    // Fallback: use English voice so something always speaks
+    const enPool = voicesFor("en-IN");
+    return enPool.length ? enPool[0] : (voices.length ? voices[0] : null);
   }
 
   function fillVoiceSelect() {
@@ -177,10 +180,15 @@
     el.voiceSelect.innerHTML = "";
     if (!pool.length) {
       const opt = document.createElement("option");
-      opt.textContent = "Device default";
+      opt.textContent = "English fallback (device has no native voice)";
       el.voiceSelect.appendChild(opt);
       el.voiceSelect.disabled = true;
-      if (el.voiceHint) el.voiceHint.textContent = "No local voice for this language — the device default is used.";
+      if (el.voiceHint) {
+        el.voiceHint.textContent =
+          "No native voice for this language on this device. " +
+          "The app will still speak using an English voice. " +
+          "Install the language pack in Windows/Android settings for native pronunciation.";
+      }
       return;
     }
     el.voiceSelect.disabled = false;
@@ -246,7 +254,11 @@
       utter.pitch = 1;
       utter.volume = 1;
       const voice = pickVoice(code);
-      if (voice) utter.voice = voice;
+      if (voice) {
+        utter.voice = voice;
+        // If using a fallback (English) voice for non-English text, keep lang set
+        // so the browser attempts proper pronunciation
+      }
       let moved = false;
       let guard = 0;
       const advance = () => {
